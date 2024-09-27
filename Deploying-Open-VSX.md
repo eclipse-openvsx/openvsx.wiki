@@ -400,3 +400,7 @@ The page settings schema is defined [in this interface](https://github.com/eclip
 ## Upstream Registry Instance
 
 It is possible to [configure another Open VSX instance as upstream](#upstream-registry). This means that API requests to extensions that are not found locally are forwarded to the upstream instance. With this mechanism, you can keep selected extensions in your own (private) instance and delagate to another (public) instance for all other extensions. For example, you can use `https://open-vsx.org/` as upstream instance to enable access to all public extensions, but still point users to your private instance.
+
+## HTTPS Configuration
+
+A reverse proxy can be used to make an Open VSX instance available over HTTPS. See the [Open VSX HTTPS NGINX Configuration guide](./OpenVSX_HTTPS_NGINX_Configuration.md) to learn how to configure [NGINX](https://nginx.org/) as a reverse proxy.
