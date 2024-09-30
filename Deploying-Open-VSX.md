@@ -77,13 +77,23 @@ You can use all configuration properties offered by Spring to set up your deploy
 
 This section describes the special configuration properties supported by the Open VSX server.
 
+### Registry
+
+| Property      | `ovsx.registry.version`
+|---------------|-----------------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.15.0
+
+The version of the running Open VSX registry instance.
+
 ### Publishing
 
 | Property      | `ovsx.publishing.require-license`
 |---------------|-----------------------------------
 | Type          | boolean
 | Default       | `false`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Whether published extensions are required to have a license. If active, unlicensed extensions are rejected.
 
@@ -93,15 +103,15 @@ Whether published extensions are required to have a license. If active, unlicens
 |---------------|------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Base URL of the web UI. This is required only if it's different from the server.
 
 | Property      | `ovsx.webui.frontendRoutes`
 |---------------|-----------------------------
 | Type          | string[]
-| Default       | `/extension/**,/user-settings/**,/admin-dashboard/**`
-| Compatibility | Since 0.1
+| Default       | `/extension/**,/namespace/**,/user-settings/**,/admin-dashboard/**`
+| Compatibility | Since 0.1.0
 
 Routes to be forwarded to `/` because they are handled by the frontend.
 
@@ -111,7 +121,7 @@ Routes to be forwarded to `/` because they are handled by the frontend.
 |---------------|---------------------------------------
 | Type          | double
 | Default       | `1.0`
-| Compatibility | Since 0.2
+| Compatibility | Since 0.2.0
 
 Weight of user ratings for computing relevance. This has an impact on the order of search results when `sortBy` is set to `relevance`.
 
@@ -119,7 +129,7 @@ Weight of user ratings for computing relevance. This has an impact on the order 
 |---------------|------------------------------------------
 | Type          | double
 | Default       | `1.0`
-| Compatibility | Since 0.2
+| Compatibility | Since 0.2.0
 
 Weight of download counts for computing relevance. This has an impact on the order of search results when `sortBy` is set to `relevance`.
 
@@ -127,7 +137,7 @@ Weight of download counts for computing relevance. This has an impact on the ord
 |---------------|------------------------------------------
 | Type          | double
 | Default       | `1.0`
-| Compatibility | Since 0.2
+| Compatibility | Since 0.2.0
 
 Weight of publishing timestamps for computing relevance (newer extensions are ranked higher). This has an impact on the order of search results when `sortBy` is set to `relevance`.
 
@@ -135,9 +145,17 @@ Weight of publishing timestamps for computing relevance (newer extensions are ra
 |---------------|------------------------------------------
 | Type          | double
 | Default       | `0.5`
-| Compatibility | Since 0.2
+| Compatibility | Since 0.2.0
 
 Relevance factor for unverified extension versions. The combined relevance from the `averageRating`, `downloadCount` and `timestamp` criteria is multiplied with this value if the publisher of the extension is not a member of the extension's namespace or the namespace has no owner.
+
+| Property      | `ovsx.search.relevance.deprecated`
+|---------------|------------------------------------------
+| Type          | double
+| Default       | `0.5`
+| Compatibility | Since 0.17.0
+
+Relevance factor for deprecated extension versions. The combined relevance from the `averageRating`, `downloadCount` and `timestamp` criteria is multiplied with this value if the extension is deprecated.
 
 ### Elasticsearch
 
@@ -145,15 +163,15 @@ Relevance factor for unverified extension versions. The combined relevance from 
 |---------------|------------------------------
 | Type          | boolean
 | Default       | `true`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
-Whether to enable search functionality though Elasticsearch. By switching this off, it is not necessary to deploy Elasticsearch. Cannot be used together with `ovsx.databasesearch.enabled`.
+Whether to enable search functionality through Elasticsearch. By switching this off, it is not necessary to deploy Elasticsearch. Cannot be used together with `ovsx.databasesearch.enabled`.
 
 | Property      | `ovsx.elasticsearch.clear-on-start`
 |---------------|-------------------------------------
 | Type          | boolean
 | Default       | `false`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Whether to clear and rebuild the search index on startup. If disabled, the index is built only if it does not exist yet. Rebuilding the search index may take several minutes if there are many extensions.
 
@@ -161,7 +179,7 @@ Whether to clear and rebuild the search index on startup. If disabled, the index
 |---------------|---------------------------
 | Type          | string
 | Default       | `localhost:9200`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Host and port of the Elasticsearch instance.
 
@@ -169,7 +187,7 @@ Host and port of the Elasticsearch instance.
 |---------------|--------------------------
 | Type          | boolean
 | Default       | `false`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Whether to connect with SSL.
 
@@ -177,7 +195,7 @@ Whether to connect with SSL.
 |---------------|-------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Username for basic authentication.
 
@@ -185,7 +203,7 @@ Username for basic authentication.
 |---------------|-------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Password for basic authentication.
 
@@ -193,7 +211,7 @@ Password for basic authentication.
 |---------------|---------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Path to a trust store file for SSL connection.
 
@@ -201,7 +219,7 @@ Path to a trust store file for SSL connection.
 |---------------|-----------------------------------------
 | Type          | string
 | Default       | `TLSv1.2`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Protocol for SSL connection.
 
@@ -209,7 +227,7 @@ Protocol for SSL connection.
 |---------------|-----------------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Password for trust store file.
 
@@ -217,7 +235,7 @@ Password for trust store file.
 |---------------|---------------------------------------
 | Type          | double
 | Default       | `1.0`
-| Compatibility | Since 0.1, **deprecated** in 0.2 (use `ovsx.search.relevance.rating`)
+| Compatibility | Since 0.1.0, **deprecated** in 0.2.0, **removed** in 0.18.0 (use `ovsx.search.relevance.rating`)
 
 Weight of user ratings for computing relevance. This has an impact on the order of search results when `sortBy` is set to `relevance`.
 
@@ -225,7 +243,7 @@ Weight of user ratings for computing relevance. This has an impact on the order 
 |---------------|------------------------------------------
 | Type          | double
 | Default       | `1.0`
-| Compatibility | Since 0.1, **deprecated** in 0.2 (use `ovsx.search.relevance.downloads`)
+| Compatibility | Since 0.1.0, **deprecated** in 0.2.0, **removed** in 0.18.0 (use `ovsx.search.relevance.downloads`)
 
 Weight of download counts for computing relevance. This has an impact on the order of search results when `sortBy` is set to `relevance`.
 
@@ -233,7 +251,7 @@ Weight of download counts for computing relevance. This has an impact on the ord
 |---------------|------------------------------------------
 | Type          | double
 | Default       | `1.0`
-| Compatibility | Since 0.1, **deprecated** in 0.2 (use `ovsx.search.relevance.timestamp`)
+| Compatibility | Since 0.1.0, **deprecated** in 0.2.0, **removed** in 0.18.0 (use `ovsx.search.relevance.timestamp`)
 
 Weight of publishing timestamps for computing relevance (newer extensions are ranked higher). This has an impact on the order of search results when `sortBy` is set to `relevance`.
 
@@ -241,7 +259,7 @@ Weight of publishing timestamps for computing relevance (newer extensions are ra
 |---------------|------------------------------------------
 | Type          | double
 | Default       | `0.5`
-| Compatibility | Since 0.1, **deprecated** in 0.2 (use `ovsx.search.relevance.unverified`)
+| Compatibility | Since 0.1.0, **deprecated** in 0.2.0, **removed** in 0.18.0 (use `ovsx.search.relevance.unverified`)
 
 Relevance factor for unverified extension versions. The combined relevance from the `averageRating`, `downloadCount` and `timestamp` criteria is multiplied with this value if the publisher of the extension is not a member of the extension's namespace or the namespace has no owner.
 
@@ -251,7 +269,7 @@ Relevance factor for unverified extension versions. The combined relevance from 
 |---------------|------------------------------
 | Type          | boolean
 | Default       | `false`
-| Compatibility | Since 0.2
+| Compatibility | Since 0.2.0
 
 Whether to enable search functionality though DB queries. Cannot be used together with `ovsx.elasticsearch.enabled`.
 
@@ -261,15 +279,15 @@ Whether to enable search functionality though DB queries. Cannot be used togethe
 |---------------|---------------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
-Azure blob service endpoint URL (without parameters, must end with a slash). This is required in order to enable the Azure storage service. Example: `https://openvsx.blob.core.windows.net/`
+Azure blob service endpoint URL (without parameters, must end with a slash). This is required in order to enable the Azure storage service. Example: `https://openvsx.blob.core.windows.net/`.
 
 | Property      | `ovsx.storage.azure.sas-token`
 |---------------|--------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 The full query string containing the Azure SAS (Shared Access Signature) token.
 
@@ -277,7 +295,7 @@ The full query string containing the Azure SAS (Shared Access Signature) token.
 |---------------|-------------------------------------
 | Type          | string
 | Default       | `openvsx-resources`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Name of the Azure blob container.
 
@@ -285,7 +303,7 @@ Name of the Azure blob container.
 |---------------|-------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 GCP project id. This can be omitted if the GCP client is able to detect the project from the environment.
 
@@ -293,7 +311,7 @@ GCP project id. This can be omitted if the GCP client is able to detect the proj
 |---------------|------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 GCP bucket id. This is required in order to enable the Google Cloud storage service. Note that in order to upload files you need to authenticate with the storage service, e.g. by putting service account credentials into a file and pointing the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to that file. Unauthenticated access is possible when migrating from GCP to another storage provider.
 
@@ -301,7 +319,7 @@ GCP bucket id. This is required in order to enable the Google Cloud storage serv
 |---------------|--------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Storage service to use if multiple are active (`azure-blob` or `google-cloud`). All files that are not in the primary service are automatically migrated on application startup.
 
@@ -309,7 +327,7 @@ Storage service to use if multiple are active (`azure-blob` or `google-cloud`). 
 |---------------|----------------------------------------
 | Type          | string[]
 | Default       | `*`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Resource types to store in an external storage provider, or `*` for all types. Possible values are `download` (i.e. the `vsix` file), `manifest`, `icon`, `readme`, `license` and `changelog`. If only a subset of those types is chosen, the remaining types are stored as byte arrays in the database.
 
@@ -317,9 +335,35 @@ Resource types to store in an external storage provider, or `*` for all types. P
 |---------------|--------------------------------
 | Type          | long
 | Default       | `500`
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Delay in milliseconds between storage type migration of each file. This delay is important to avoid excessive load in the server application, since migration is performed by the server itself on startup. Longer delays decrease server load, but increase the total duration of file migration.
+
+### Azure Download Logs
+
+| Property      | `ovsx.logs.azure.sas-token`
+|---------------|--------------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.6.0
+
+The full query string containing the Azure SAS (Shared Access Signature) token to get Azure download logs.
+
+| Property      | `ovsx.logs.azure.service-endpoint`
+|---------------|--------------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.6.0
+
+Azure download logs blob service endpoint URL. This is required in order to enable the Azure download count service.
+
+| Property      | `ovsx.logs.azure.blob-container`
+|---------------|--------------------------------
+| Type          | string
+| Default       | `insights-logs-storageread`
+| Compatibility | Since 0.6.0
+
+Name of the Azure download logs blob container.
 
 ### Upstream Registry
 
@@ -327,7 +371,7 @@ Delay in milliseconds between storage type migration of each file. This delay is
 |---------------|---------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Base URL of the [upstream registry instance](#upstream-registry-instance).
 
@@ -337,9 +381,17 @@ Base URL of the [upstream registry instance](#upstream-registry-instance).
 |---------------|------------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Gallery URL of a registry instance from which to fetch extension UUIDs. These UUIDs are required by VS Code to identify and auto-update installed extensions. If no upstream gallery is set, random UUIDs are generated for all published extensions.
+
+| Property      | `ovsx.vscode.upstream.update-on-start`
+|---------------|------------------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.14.2
+
+Whether to update public ids on startup from the upstream registry instance.
 
 ### Eclipse
 
@@ -347,7 +399,7 @@ Gallery URL of a registry instance from which to fetch extension UUIDs. These UU
 |---------------|-------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Base URL of the Eclipse API.
 
@@ -355,7 +407,7 @@ Base URL of the Eclipse API.
 |---------------|--------------------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0
 
 Current version of the Eclipse Publisher Agreement.
 
@@ -363,9 +415,193 @@ Current version of the Eclipse Publisher Agreement.
 |---------------|---------------------------------------------
 | Type          | string
 | Default       | 
-| Compatibility | Since 0.1
+| Compatibility | Since 0.1.0, **removed** in 0.15.2
 
 `java.time.ZoneId` for timestamps returned by the Eclipse API.
+
+| Property      | `ovsx.eclipse.check-compliance-on-start`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.1.0
+
+Whether to check for publisher compliance on startup. A publisher is compliant when they have signed the Eclipse Publisher Agreement. The `ovsx.eclipse.publisher-agreement.version` property must also be configured for this check to run.
+
+### Migrations
+
+| Property      | `ovsx.migrations.delay.seconds`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.9.1
+
+Delay in seconds to run migrations. This delay is important to avoid distributing migration jobs to the old server instance, which prevents server shutdown.
+
+### Mirror Mode
+
+| Property      | `ovsx.data.mirror.enabled`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.9.0
+
+Whether to enable mirror mode.
+
+| Property      | `ovsx.data.mirror.server-url`
+|---------------|-------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.9.0
+
+Base URL of the Open VSX instance to mirror.
+
+| Property      | `ovsx.data.mirror.schedule`
+|---------------|-------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.9.0
+
+When to run the mirror job. A [CRON expression](https://www.jobrunr.io/en/documentation/background-methods/recurring-jobs/#using-a-cron-expression) is expected.
+
+| Property      | `ovsx.data.mirror.user-name`
+|---------------|-------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.9.0
+
+A username for the mirror mode user, so that its actions can be identified in the admin logs.
+
+| Property      | `ovsx.data.mirror.requests-per-second`
+|---------------|-------------------------
+| Type          | double
+| Default       | `Double.MAX_VALUE`
+| Compatibility | Since 0.9.0
+
+Limit the amount of requests per second to reduce strain on the mirrored Open VSX instance.
+
+| Property      | `ovsx.data.mirror.read-only.disallowed-methods`
+|---------------|-------------------------
+| Type          | string[]
+| Default       | 
+| Compatibility | Since 0.9.0
+
+Disallowed HTTP methods (POST, GET, etc.) for server endpoints to limit access in mirror mode, e.g. disallow POST method to block publishing.
+
+| Property      | `ovsx.data.mirror.read-only.allowed-endpoints`
+|---------------|-------------------------
+| Type          | string[]
+| Default       | 
+| Compatibility | Since 0.9.0
+
+Allowed server endpoints in mirror mode to override disallowed methods, e.g. disallow POST method but allow posting reviews.
+
+### Foreground HTTP Connection Pool
+
+The foreground HTTP connection pool is used to make REST requests (upstream, Eclipse API) while serving requests.
+
+| Property      | `ovsx.foregroundHttpConnPool.maxTotal`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `20`
+| Compatibility | Since 0.9.0
+
+The maximum total HTTP connections.
+
+| Property      | `ovsx.foregroundHttpConnPool.defaultMaxPerRoute`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `20`
+| Compatibility | Since 0.9.0
+
+The default maximum HTTP connections per route.
+
+| Property      | `ovsx.foregroundHttpConnPool.connectionRequestTimeout`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `10000`
+| Compatibility | Since 0.9.0
+
+The time in milliseconds to wait for a connection from the HTTP connection pool.
+
+| Property      | `ovsx.foregroundHttpConnPool.connectTimeout`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `10000`
+| Compatibility | Since 0.9.0
+
+The time in milliseconds to establish the connection with the remote host.
+
+| Property      | `ovsx.foregroundHttpConnPool.socketTimeout`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `10000`
+| Compatibility | Since 0.9.0
+
+The maximum time of inactivity in milliseconds between two data packets.
+
+### Background HTTP Connection Pool
+
+The background HTTP connection pool is used to download files in background processing (migrations, mirror mode).
+
+| Property      | `ovsx.backgroundHttpConnPool.maxTotal`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `20`
+| Compatibility | Since 0.9.0
+
+The maximum total HTTP connections.
+
+| Property      | `ovsx.backgroundHttpConnPool.defaultMaxPerRoute`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `20`
+| Compatibility | Since 0.9.0
+
+The default maximum HTTP connections per route.
+
+| Property      | `ovsx.backgroundHttpConnPool.connectionRequestTimeout`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `30000`
+| Compatibility | Since 0.9.0
+
+The time in milliseconds to wait for a connection from the HTTP connection pool.
+
+| Property      | `ovsx.backgroundHttpConnPool.connectTimeout`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `30000`
+| Compatibility | Since 0.9.0
+
+The time in milliseconds to establish the connection with the remote host.
+
+| Property      | `ovsx.backgroundHttpConnPool.socketTimeout`
+|---------------|-------------------------
+| Type          | integer
+| Default       | `60000`
+| Compatibility | Since 0.9.0
+
+The maximum time of inactivity in milliseconds between two data packets.
+
+### Extension Control
+
+| Property      | `ovsx.extension-control.update-on-start`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.17.0
+
+Whether to run a job on startup to check for malicious and deprecated extensions. If disabled, the job still runs nightly.
+  
+### Extension Integrity
+
+| Property      | `ovsx.integrity.key-pair`
+|---------------|-------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.11.0
+
+Whether to generate a signature archive (sigzip) for published extensions. By default it does nothing. There are 3 modes: `create`, `renew` and `delete`. When `renew` is specified, then on startup a new keypair is generated and a new signature is generated for each extension version in the background. When `create` is specified then on startup, if no keypair exists, a keypair is created and a signature is generated for each extension version in the background. A signature is generated for newly published extension versions in both `renew` and `create` modes. The `delete` mode deletes the keypair and all generated signatures.
 
 ## Adding the Web UI
 
@@ -403,4 +639,4 @@ It is possible to [configure another Open VSX instance as upstream](#upstream-re
 
 ## HTTPS Configuration
 
-A reverse proxy can be used to make an Open VSX instance available over HTTPS. See the [Open VSX HTTPS NGINX Configuration guide](./OpenVSX_HTTPS_NGINX_Configuration.md) to learn how to configure [NGINX](https://nginx.org/) as a reverse proxy.
+A reverse proxy can be used to make an Open VSX instance available over HTTPS. See the [Open VSX HTTPS NGINX Configuration guide](./NGINX-HTTPS-Configuration.md) to learn how to configure [NGINX](https://nginx.org/) as a reverse proxy.
