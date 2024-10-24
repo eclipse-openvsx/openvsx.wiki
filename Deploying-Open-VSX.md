@@ -4,7 +4,7 @@
 
 The central element is the server application, which is available in the [openvsx-server](https://github.com/orgs/eclipse/packages/container/package/openvsx-server) Docker image. It is a [Spring Boot](https://spring.io/projects/spring-boot) application and needs an `application.yml` file to [configure the deployment](#configuring-application.yml). Open VSX does not provide any facility to deploy the other components (database, search engine etc.) because there are numerous ways how the infrastructure can be set up. Using Kubernetes is one option, but that is not mandatory.
 
-The database holding all metadata of published extensions is a [PostgreSQL](https://www.postgresql.org) instance. In case no additional file storage is used, all files are stored as binary data in the database. Though this setup is supported by Open VSX, it considerably increases storage and network thoughput of the database, so using an external file storage is recommended. Currently [Azure Blob Storage](https://azure.microsoft.com/services/storage/blobs/) and [Google Cloud Storage](https://cloud.google.com/storage) are supported as external storage providers.
+The database holding all metadata of published extensions is a [PostgreSQL](https://www.postgresql.org) instance. Up until version `0.17.0` all files are stored as binary data in the database in case no additional file storage is used. Though this setup is supported by Open VSX, it considerably increases storage and network throughput of the database. From version `0.18.0` files are stored on the local file system. For larger scale deployments using an external file storage is recommended. Currently [Azure Blob Storage](https://azure.microsoft.com/services/storage/blobs/) and [Google Cloud Storage](https://cloud.google.com/storage) are supported as external storage providers.
 
 [Elasticsearch](https://www.elastic.co/elasticsearch/) is used as default search engine for search queries from the web UI. As an alternative, you can choose to search via database queries, which will likely result in worse performance, or to completely disable the search functionality. In the latter case, all other Open VSX features are still available.
 
@@ -321,7 +321,7 @@ GCP bucket id. This is required in order to enable the Google Cloud storage serv
 | Default       | 
 | Compatibility | Since 0.1.0
 
-Storage service to use if multiple are active (`azure-blob` or `google-cloud`). All files that are not in the primary service are automatically migrated on application startup.
+External storage service to use if multiple are active (`azure-blob` or `google-cloud`). All files that are not in the primary service are automatically migrated on application startup.
 
 | Property      | `ovsx.storage.external-resource-types`
 |---------------|----------------------------------------
@@ -329,7 +329,7 @@ Storage service to use if multiple are active (`azure-blob` or `google-cloud`). 
 | Default       | `*`
 | Compatibility | Since 0.1.0
 
-Resource types to store in an external storage provider, or `*` for all types. Possible values are `download` (i.e. the `vsix` file), `manifest`, `icon`, `readme`, `license` and `changelog`. If only a subset of those types is chosen, the remaining types are stored as byte arrays in the database.
+Resource types to store in an external storage provider, or `*` for all types. Possible values are `download` (i.e. the `vsix` file), `manifest`, `icon`, `readme`, `license`, `changelog`, `vsixmanifest`, `sha256`, `signature`, `publicKey`, `resource` and `namespace-logo`. If only a subset of those types is chosen, the remaining types are stored locally. Up to version `0.17.0` files are stored as byte arrays in the database. From version `0.18.0` files are stored in the local file system. The `ovsx.storage.local.directory` property must also be configured for this feature to work.
 
 | Property      | `ovsx.storage.migration-delay`
 |---------------|--------------------------------
@@ -338,6 +338,14 @@ Resource types to store in an external storage provider, or `*` for all types. P
 | Compatibility | Since 0.1.0
 
 Delay in milliseconds between storage type migration of each file. This delay is important to avoid excessive load in the server application, since migration is performed by the server itself on startup. Longer delays decrease server load, but increase the total duration of file migration.
+
+| Property      | `ovsx.storage.local.directory`
+|---------------|--------------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.18.0
+
+Base directory for local file storage. This is required in order to enable the local storage service.
 
 ### Azure Download Logs
 
