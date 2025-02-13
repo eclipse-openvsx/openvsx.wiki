@@ -593,13 +593,21 @@ The maximum time of inactivity in milliseconds between two data packets.
 
 ### Extension Control
 
+| Property      | `ovsx.extension-control.enabled`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `true`
+| Compatibility | Since 0.22.0
+
+Whether to run a nightly job to check for malicious and deprecated extensions. Cannot be used together with `ovsx.mirror.enabled`.
+
 | Property      | `ovsx.extension-control.update-on-start`
 |---------------|-------------------------
 | Type          | boolean
 | Default       | `false`
 | Compatibility | Since 0.17.0
 
-Whether to run a job on startup to check for malicious and deprecated extensions. If disabled, the job still runs nightly.
+Whether to run a job on startup to check for malicious and deprecated extensions. If disabled, the job still runs nightly. Has no effect when `ovsx.extension-control.enabled` is `false`.
   
 ### Extension Integrity
 
