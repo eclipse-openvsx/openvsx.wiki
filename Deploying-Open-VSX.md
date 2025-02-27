@@ -568,6 +568,50 @@ Whether to run a job on startup to check for malicious and deprecated extensions
 
 Whether to generate a signature archive (sigzip) for published extensions. By default it does nothing. There are 3 modes: `create`, `renew` and `delete`. When `renew` is specified, then on startup a new keypair is generated and a new signature is generated for each extension version in the background. When `create` is specified then on startup, if no keypair exists, a keypair is created and a signature is generated for each extension version in the background. A signature is generated for newly published extension versions in both `renew` and `create` modes. The `delete` mode deletes the keypair and all generated signatures.
 
+### OAuth2
+
+The `ovsx.oauth2.attribute-names.[provider-name].*` configuration properties allow mapping a login provider's attributes to Open VSX user data. By default it provides an attribute name configuration for GitHub. It is possible to configure attribute name mappings for multiple login providers. Make sure to also configure Spring Security using its `spring.security.oauth2.client.registration.[provider-name].*` and `spring.security.oauth2.client.provider.[provider-name].*` properties. 
+
+| Property      | `ovsx.oauth2.attribute-names.[provider-name].avatar-url`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.23.0
+
+Avatar URL login provider attribute. 
+ 
+| Property      | `ovsx.oauth2.attribute-names.[provider-name].email`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.23.0
+
+Email address login provider attribute.
+
+| Property      | `ovsx.oauth2.attribute-names.[provider-name].full-name`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.23.0
+
+Full name login provider attribute.
+
+| Property      | `ovsx.oauth2.attribute-names.[provider-name].login-name`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.23.0  
+
+Username or another login provider attribute that can be used to uniquely identify users. The registry uses `login-name` combined with `provider-name` to retrieve a user from the database. 
+
+| Property      | `ovsx.oauth2.attribute-names.[provider-name].provider-url`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.23.0
+
+Profile page login provider attribute
+
 ## Adding the Web UI
 
 The Docker image of the server application does not include the web UI. The reason for this is that the UI can be customized. In case you don't need customization, you can use the [default web UI image](https://github.com/orgs/eclipse/packages/container/package/openvsx-webui) and deploy it next to the server.
