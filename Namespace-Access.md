@@ -15,8 +15,9 @@ This change does not affect the publishing process if you create the namespace y
 
 ## Namespaces in Open VSX
 
-The [publisher](https://code.visualstudio.com/api/references/extension-manifest) field in the package.json of VS Code extensions defines a namespace in which the extension is published. The [VS Code Marketplace](https://marketplace.visualstudio.com/vscode) allows to create publishers and control who is allowed to publish.
+The [publisher](https://code.visualstudio.com/api/references/extension-manifest) field in the package.json of VS Code extensions defines a namespace in which the extension is published. Valid namespace names are represented with the regex `[\w\-\+\$~]+`. This translates to the letters `a` - `z`, `A` - `Z`; numbers `0` - `9`; and the characters `_`, `-`, `+`, `$` and `~`.
 
+The [VS Code Marketplace](https://marketplace.visualstudio.com/vscode) allows to create publishers and control who is allowed to publish.
 We take a similar approach in Open VSX. The main difference is that when you create a namespace, _you are not automatically the owner of that namespace_. You must [claim ownership](#how-to-claim-a-namespace) if you want your extensions to be displayed as _verified_.
 
 When you [create a namespace](https://www.npmjs.com/package/ovsx#create-a-namespace), you are assigned as _contributor_ so you can publish extensions in that namespace. Initially the namespace has no owner, therefore it is regarded as _unverified_. As soon as a user (you or somebody else) is granted ownership, the state of the namespace switches to _verified_ and the owner obtains control on who is allowed to publish.
