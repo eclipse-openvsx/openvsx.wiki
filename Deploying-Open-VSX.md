@@ -8,11 +8,11 @@ The database holding all metadata of published extensions is a [PostgreSQL](http
 
 [Elasticsearch](https://www.elastic.co/elasticsearch/) is used as default search engine for search queries from the web UI. As an alternative, you can choose to search via database queries, which will likely result in worse performance, or to completely disable the search functionality. In the latter case, all other Open VSX features are still available.
 
-User authentication is done with [OAuth](https://oauth.net). Currently only [GitHub](https://docs.github.com/en/free-pro-team@latest/developers/apps/building-oauth-apps) is supported as OAuth provider.
+User authentication is done with [OAuth](https://oauth.net). [GitHub](https://docs.github.com/en/free-pro-team@latest/developers/apps/building-oauth-apps) is the default OAuth provider. Other [OAuth](https://oauth.net) providers can be configured too, see the [OAuth2](#oauth2) section for more information.
 
 ## Getting Started
 
-You can quickly spin up an Open VSX server and webui by [cloning the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) and running the [`build.sh`](https://github.com/eclipse/openvsx/blob/master/deploy/docker/build.sh) script. Additionally you need a [PostgreSQL](https://www.postgresql.org) instance and an [Elasticsearch](https://www.elastic.co/elasticsearch/) instance. To use the user and admin sections of the webui, you need to configure a [GitHub OAuth app](https://docs.github.com/en/free-pro-team@latest/developers/apps/building-oauth-apps). To disable login you need to remove the `spring.security.oauth2` block in the [application.yml](https://github.com/eclipse/openvsx/blob/master/deploy/docker/configuration/application.yml) file. For troubleshooting and further configuration, see issue [#703](https://github.com/eclipse/openvsx/issues/703).
+You can quickly spin up an Open VSX server and webui by [cloning the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) and running the [`build.sh`](https://github.com/eclipse/openvsx/blob/master/deploy/docker/build.sh) script. Additionally you need a [PostgreSQL](https://www.postgresql.org) instance and an [Elasticsearch](https://www.elastic.co/elasticsearch/) instance. To use the user and admin sections of the webui, you need to configure an [OAuth2](#oauth2) provider. To disable login you need to remove the `spring.security.oauth2` block in the [application.yml](https://github.com/eclipse/openvsx/blob/master/deploy/docker/configuration/application.yml) file. For troubleshooting and further configuration, see issue [#703](https://github.com/eclipse/openvsx/issues/703).
 
 ## Configuring application.yml
 
@@ -570,7 +570,7 @@ Whether to generate a signature archive (sigzip) for published extensions. By de
 
 ### OAuth2
 
-The `ovsx.oauth2.attribute-names.[provider-name].*` configuration properties allow mapping a login provider's attributes to Open VSX user data. By default it provides an attribute name configuration for GitHub. It is possible to configure attribute name mappings for multiple login providers. Make sure to also configure Spring Security using its `spring.security.oauth2.client.registration.[provider-name].*` and `spring.security.oauth2.client.provider.[provider-name].*` properties. 
+The `ovsx.oauth2.attribute-names.[provider-name].*` configuration properties allow mapping a login provider's attributes to Open VSX user data. By default it provides an attribute name configuration for [GitHub](https://docs.github.com/en/free-pro-team@latest/developers/apps/building-oauth-apps). It is possible to configure attribute name mappings for multiple login providers. Make sure to also configure Spring Security using its `spring.security.oauth2.client.registration.[provider-name].*` and `spring.security.oauth2.client.provider.[provider-name].*` properties. 
 
 | Property      | `ovsx.oauth2.attribute-names.[provider-name].avatar-url`
 |---------------|-------------------------
