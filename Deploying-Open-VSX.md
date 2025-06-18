@@ -394,6 +394,14 @@ Whether to check for publisher compliance on startup. A publisher is compliant w
 
 Delay in seconds to run migrations. This delay is important to avoid distributing migration jobs to the old server instance, which prevents server shutdown.
 
+| Property      | `ovsx.migrations.once-per-version`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.27.0
+
+Only run migrations once per version. Useful in production where server instances are frequently restarted.
+
 ### Mirror Mode
 
 | Property      | `ovsx.data.mirror.enabled`
