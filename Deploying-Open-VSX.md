@@ -620,6 +620,122 @@ Username or another login provider attribute that can be used to uniquely identi
 
 Profile page login provider attribute
 
+### Caching
+Since v0.28.0 Open VSX uses Spring Data Redis for caching. Previous Open VSX versions used Ehcache.<br/>
+You can use the standard Spring Data Redis application properties to configure a connection.
+
+| Property      | `ovsx.redis.embedded`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.28.0
+
+Whether to run an embedded Redis server. Useful for development and small deployments.
+
+| Property      | `ovsx.caching.files-extension.tti`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to idle for caching extension files.
+
+| Property      | `ovsx.caching.files-extension.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `20`
+| Compatibility | Since 0.28.0
+
+Maximum amount of extension files to keep in cache.
+
+| Property      | `ovsx.caching.files-webresource.tti`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to idle for caching webresource files.
+
+| Property      | `ovsx.caching.files-webresource.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `150`
+| Compatibility | Since 0.28.0
+
+Maximum amount of webresource files to keep in cache.
+
+| Property      | `ovsx.caching.files-browse.tti`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to idle for caching `/vscode/unpkg` JSON responses.
+
+| Property      | `ovsx.caching.files-browse.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `50`
+| Compatibility | Since 0.28.0
+
+Maximum amount of `/vscode/unpkg` JSON responses to keep in cache.
+
+| Property      | `ovsx.caching.average-review-rating.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `P3D`
+| Compatibility | Since 0.28.0
+
+Time to live for caching calculated average review rating. The average review rating is calculated and updated every day by a recurring job. The default duration is 3 days to make sure the cached value doesn't expire in between job runs.
+
+| Property      | `ovsx.caching.namespace-details-json.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to live for caching `/api/{namespace}/details` JSON responses
+
+| Property      | `ovsx.caching.database-search.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to live for caching search results. Has no effect when `ovsx.databasesearch.enabled` is `false`.
+
+| Property      | `ovsx.caching.extension-json.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to live for caching extension JSON responses (i.e. `/api/{namespace}/{extension}`, `/api/{namespace}/{extension}/{version}`, `/api/{namespace}/{extension}/{target}` and `/api/{namespace}/{extension}/{target}/{version}`).
+
+| Property      | `ovsx.caching.latest-extension-version.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to live for caching latest extension version data.
+
+| Property      | `ovsx.caching.sitemap.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.28.0
+
+Time to live for caching `/sitemap.xml`.     
+
+| Property      | `ovsx.caching.malicious-extensions.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `P3D`
+| Compatibility | Since 0.28.0
+
+Time to live for caching malicious extension identifiers. The malicious extension identifiers can be updated every day by a recurring job or fetched on demand. The default duration is 3 days to make sure the cached identifiers don't expire in between job runs.
+
 ## Adding the Web UI
 
 The Docker image of the server application does not include the web UI. The reason for this is that the UI can be customized. In case you don't need customization, you can use the [default web UI image](https://github.com/orgs/eclipse/packages/container/package/openvsx-webui) and deploy it next to the server.
