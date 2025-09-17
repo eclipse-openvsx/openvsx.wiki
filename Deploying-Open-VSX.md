@@ -736,6 +736,16 @@ Time to live for caching `/sitemap.xml`.
 
 Time to live for caching malicious extension identifiers. The malicious extension identifiers can be updated every day by a recurring job or fetched on demand. The default duration is 3 days to make sure the cached identifiers don't expire in between job runs.
 
+### Personal Access Token
+
+| Property      | `ovsx.token-prefix`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.28.0
+
+Add a prefix to a personal access token to make it identifiable for improved security tooling support.
+
 ## Adding the Web UI
 
 The Docker image of the server application does not include the web UI. The reason for this is that the UI can be customized. In case you don't need customization, you can use the [default web UI image](https://github.com/orgs/eclipse/packages/container/package/openvsx-webui) and deploy it next to the server.
