@@ -366,7 +366,15 @@ Base URL of the Eclipse API.
 | Default       | 
 | Compatibility | Since 0.1.0
 
-Current version of the Eclipse Publisher Agreement.
+Current version of the Eclipse Publisher Agreement. Since 0.28.0 only used to sign Eclipse Publisher Agreement.
+
+| Property      | `ovsx.eclipse.publisher-agreement.allowed-versions`
+|---------------|--------------------------------------------
+| Type          | string[]
+| Default       | 
+| Compatibility | Since 0.28.0
+
+Allowed versions of the Eclipse Publisher Agreement. Used to check Eclipse Publisher Agreement.
 
 | Property      | `ovsx.eclipse.publisher-agreement.timezone`
 |---------------|---------------------------------------------
