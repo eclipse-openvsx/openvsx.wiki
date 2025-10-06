@@ -636,9 +636,17 @@ You can use the standard Spring Data Redis application properties to configure a
 |---------------|-------------------------
 | Type          | boolean
 | Default       | `false`
-| Compatibility | Since 0.28.0
+| Compatibility | Since 0.28.0, **removed** in 0.29.0
 
 Whether to run an embedded Redis server. Useful for development and small deployments.
+
+| Property      | `ovsx.redis.enabled`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.29.0
+
+Whether to use Redis for caching. Caffeine (in-memory cache) is used by default.
 
 | Property      | `ovsx.caching.files-extension.tti`
 |---------------|-------------------------
@@ -696,6 +704,14 @@ Maximum amount of `/vscode/unpkg` JSON responses to keep in cache.
 
 Time to live for caching calculated average review rating. The average review rating is calculated and updated every day by a recurring job. The default duration is 3 days to make sure the cached value doesn't expire in between job runs.
 
+| Property      | `ovsx.caching.average-review-rating.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1`
+| Compatibility | Since 0.29.0
+
+Cache for calculated average review rating. Does not apply to Redis cache manager.
+
 | Property      | `ovsx.caching.namespace-details-json.ttl`
 |---------------|-------------------------
 | Type          | ISO 8601 duration
@@ -703,6 +719,14 @@ Time to live for caching calculated average review rating. The average review ra
 | Compatibility | Since 0.28.0
 
 Time to live for caching `/api/{namespace}/details` JSON responses
+
+| Property      | `ovsx.caching.namespace-details-json.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.29.0
+
+Maximum amount of namespace details JSON responses to keep in cache. Does not apply to Redis cache manager.
 
 | Property      | `ovsx.caching.database-search.ttl`
 |---------------|-------------------------
@@ -712,6 +736,14 @@ Time to live for caching `/api/{namespace}/details` JSON responses
 
 Time to live for caching search results. Has no effect when `ovsx.databasesearch.enabled` is `false`.
 
+| Property      | `ovsx.caching.database-search.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.29.0
+
+Maximum amount of database search results to keep in cache. Does not apply to Redis cache manager.
+
 | Property      | `ovsx.caching.extension-json.ttl`
 |---------------|-------------------------
 | Type          | ISO 8601 duration
@@ -719,6 +751,14 @@ Time to live for caching search results. Has no effect when `ovsx.databasesearch
 | Compatibility | Since 0.28.0
 
 Time to live for caching extension JSON responses (i.e. `/api/{namespace}/{extension}`, `/api/{namespace}/{extension}/{version}`, `/api/{namespace}/{extension}/{target}` and `/api/{namespace}/{extension}/{target}/{version}`).
+
+| Property      | `ovsx.caching.extension-json.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.29.0
+
+Maximum amount of extension JSON responses to keep in cache. Does not apply to Redis cache manager.
 
 | Property      | `ovsx.caching.latest-extension-version.ttl`
 |---------------|-------------------------
@@ -728,6 +768,14 @@ Time to live for caching extension JSON responses (i.e. `/api/{namespace}/{exten
 
 Time to live for caching latest extension version data.
 
+| Property      | `ovsx.caching.latest-extension-version.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.29.0
+
+Maximum amount of latest extension version data to keep in cache. Does not apply to Redis cache manager.
+
 | Property      | `ovsx.caching.sitemap.ttl`
 |---------------|-------------------------
 | Type          | ISO 8601 duration
@@ -736,6 +784,14 @@ Time to live for caching latest extension version data.
 
 Time to live for caching `/sitemap.xml`.     
 
+| Property      | `ovsx.caching.sitemap.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1`
+| Compatibility | Since 0.29.0
+
+Cache for sitemap. Does not apply to Redis cache manager.
+
 | Property      | `ovsx.caching.malicious-extensions.ttl`
 |---------------|-------------------------
 | Type          | ISO 8601 duration
@@ -743,6 +799,38 @@ Time to live for caching `/sitemap.xml`.
 | Compatibility | Since 0.28.0
 
 Time to live for caching malicious extension identifiers. The malicious extension identifiers can be updated every day by a recurring job or fetched on demand. The default duration is 3 days to make sure the cached identifiers don't expire in between job runs.
+
+| Property      | `ovsx.caching.malicious-extensions.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1`
+| Compatibility | Since 0.29.0
+
+Cache for malicious extensions. Does not apply to Redis cache manager.
+
+| Property      | `ovsx.caching.rate-limiting.name`
+|---------------|-------------------------
+| Type          | string
+| Default       | `buckets`
+| Compatibility | Since 0.29.0
+
+Cache name used for rate-limiting. Does not apply to Redis cache manager.
+
+| Property      | `ovsx.caching.rate-limiting.tti`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.29.0
+
+Rate-limiting time to idle duration. Does not apply to Redis cache manager.
+
+| Property      | `ovsx.caching.rate-limiting.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.29.0
+
+Maximum amount of rate-limiting entries to keep in cache. Does not apply to Redis cache manager.
 
 ### Personal Access Token
 
