@@ -842,6 +842,34 @@ Maximum amount of rate-limiting entries to keep in cache. Does not apply to Redi
 
 Add a prefix to a personal access token to make it identifiable for improved security tooling support.
 
+### Email
+
+The Open VSX server uses Spring mail to send emails. See the [common application properties](https://docs.spring.io/spring-boot/appendix/application-properties/index.html#appendix.application-properties.mail) documentation to configure email. 
+
+| Property      | `ovsx.mail.from`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.30.0
+
+Email address of the mail sender set in the email `From` header.
+
+| Property      | `ovsx.mail.revoked-access-tokens.subject`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.30.0
+
+The `Subject` header for the revoked access tokens email. This email is sent to a user when an admin has revoked the user's personal access tokens.
+
+| Property      | `ovsx.mail.revoked-access-tokens.template`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.30.0
+
+Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the revoked access tokens email. Templates should be put into the `mail-templates` classpath directory.
+
 ## Adding the Web UI
 
 The Docker image of the server application does not include the web UI. The reason for this is that the UI can be customized. In case you don't need customization, you can use the [default web UI image](https://github.com/orgs/eclipse/packages/container/package/openvsx-webui) and deploy it next to the server.
