@@ -280,6 +280,14 @@ External storage service to use if multiple are active (`azure-blob` or `google-
 
 Resource types to store in an external storage provider, or `*` for all types. Possible values are `download` (i.e. the `vsix` file), `manifest`, `icon`, `readme`, `license`, `changelog`, `vsixmanifest`, `sha256`, `signature`, `publicKey`, `resource` and `namespace-logo`. If only a subset of those types is chosen, the remaining types are stored locally. Up to version `0.17.0` files are stored as byte arrays in the database. From version `0.18.0` files are stored in the local file system. The `ovsx.storage.local.directory` property must also be configured for this feature to work.
 
+| Property      | `ovsx.storage.migration.enabled`
+|---------------|--------------------------------
+| Type          | boolean
+| Default       | `true`
+| Compatibility | Since 0.29.2
+
+Whether to run storage type migration.
+
 | Property      | `ovsx.storage.migration-delay`
 |---------------|--------------------------------
 | Type          | long
