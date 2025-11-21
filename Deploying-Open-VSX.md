@@ -284,7 +284,7 @@ Resource types to store in an external storage provider, or `*` for all types. P
 |---------------|--------------------------------
 | Type          | boolean
 | Default       | `true`
-| Compatibility | Since 0.29.2
+| Compatibility | Since 0.30.0
 
 Whether to run storage type migration.
 
