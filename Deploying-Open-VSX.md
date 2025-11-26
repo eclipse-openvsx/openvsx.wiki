@@ -264,6 +264,64 @@ GCP project id. This can be omitted if the GCP client is able to detect the proj
 
 GCP bucket id. This is required in order to enable the Google Cloud storage service. Note that in order to upload files you need to authenticate with the storage service, e.g. by putting service account credentials into a file and pointing the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to that file. Unauthenticated access is possible when migrating from GCP to another storage provider.
 
+| Property | `ovsx.storage.aws.access-key-id` |
+|----------|-------------------------------------|
+| Type | string |
+| Default |  |
+| Compatibility | Since 0.21.0 |
+
+AWS Access Key ID used to authenticate the OpenVSX storage client.
+
+| Property | `ovsx.storage.aws.secret-access-key` |
+|----------|-------------------------------------|
+| Type | string |
+| Default |  |
+| Compatibility | Since 0.21.0 |
+
+AWS Secret Access Key paired with the Access Key ID. Must be provided to enable AWS S3 storage.
+
+| Property | `ovsx.storage.aws.session-token` |
+|----------|-------------------------------------|
+| Type | string |
+| Default |  |
+| Compatibility | Since 0.21.0 |
+
+AWS session token to provide access for only a limited amount of time.
+
+| Property | `ovsx.storage.aws.region`|
+|----------|-------------------------------------|
+| Type | string |
+| Default |  |
+| Compatibility | Since 0.21.0 |
+
+AWS region of the S3 bucket. Example: us-east-2.
+
+| Property | `ovsx.storage.aws.bucket` |
+|----------|-------------------------------------|
+| Type | string |
+| Default |  |
+| Compatibility | Since 0.21.0 |
+
+Name of the S3 bucket used to store uploaded VSIX files. The bucket must already exist.
+
+| Property | `ovsx.storage.aws.service-endpoint` |
+|----------|-------------------------------------|
+| Type | string |
+| Default |  |
+| Compatibility | Since 0.21.0 |
+
+S3 service endpoint URL (must not contain query parameters).
+Required for enabling AWS storage.
+Example: https://s3.us-east-2.amazonaws.com.  
+
+| Property | `ovsx.storage.aws.path-style-access` |
+|----------|-------------------------------------|
+| Type | boolean |
+| Default | false |
+| Compatibility | Since 0.21.0 |
+
+Whether to use a path-style endpoint where the bucket name is part of the path.
+
 | Property      | `ovsx.storage.primary-service`
 |---------------|--------------------------------
 | Type          | string
