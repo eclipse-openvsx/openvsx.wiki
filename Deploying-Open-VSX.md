@@ -46,6 +46,14 @@ The version of the running Open VSX registry instance.
 
 Whether published extensions are required to have a license. If active, unlicensed extensions are rejected.
 
+| Property      | `ovsx.publishing.max-content-size`
+|---------------|-----------------------------------
+| Type          | int
+| Default       | `512 * 1024 * 1024` = `512MB`
+| Compatibility | Since 0.31.0
+
+The maximum content size the server accepts when publishing an extension.
+
 ### Web UI
 
 | Property      | `ovsx.webui.url`
