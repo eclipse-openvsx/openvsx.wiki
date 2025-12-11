@@ -370,6 +370,33 @@ Delay in milliseconds between storage type migration of each file. This delay is
 
 Base directory for local file storage. This is required in order to enable the local storage service.
 
+| Property      | `ovsx.storage.cdn.enabled`
+|---------------|--------------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.31.0
+
+Whether a CDN front URL shall be used for configured storage providers.
+
+| Property      | `ovsx.storage.cdn.services`
+|---------------|--------------------------------
+| Type          | map
+| Default       | `{}`
+| Compatibility | Since 0.31.0
+
+Key/Value Pairs in the format `<storage provider>`:`<CDN front URL>` to configure for each storage provider a specific CDN front URL.
+Example:
+
+```
+ovsx:
+  storage:
+    cdn:
+      services:
+        aws: https://my-aws.cdn.url
+```
+
+Supported storage providers: `aws`, `azure`, `gcp`.
+
 ### Azure Download Logs
 
 | Property      | `ovsx.logs.azure.sas-token`
