@@ -397,6 +397,26 @@ ovsx:
 
 Supported storage providers: `aws`, `azure`, `gcp`.
 
+### AWS Download Logs
+
+| Property      | `ovsx.logs.aws.bucket`
+|---------------|--------------------------------
+| Type          | string
+| Default       | 
+| Compatibility | Since 0.31.0
+
+Name of the S3 bucket used to store uploaded log files. The bucket must already exist.
+
+The same credentials as defined in `ovsx.storage.aws` will be used to access the S3 log bucket.
+
+| Property      | `ovsx.logs.aws.log-location-prefix`
+|---------------|--------------------------------
+| Type          | string
+| Default       | `AWSLogs/`
+| Compatibility | Since 0.31.0
+
+The log location prefix to use for searching available logs in the defined bucket.
+
 ### Azure Download Logs
 
 | Property      | `ovsx.logs.azure.sas-token`
