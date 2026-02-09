@@ -417,6 +417,22 @@ The same credentials as defined in `ovsx.storage.aws` will be used to access the
 
 The log location prefix to use for searching available logs in the defined bucket.
 
+| Property      | `ovsx.logs.aws.format`
+|---------------|--------------------------------
+| Type          | string
+| Default       | cloudfront
+| Compatibility | Since 0.32.0
+
+The type of log format to process. Supports `cloudfront` or `fastly`.
+
+| Property      | `ovsx.logs.aws.cron`
+|---------------|--------------------------------
+| Type          | string
+| Default       | 0 10 * * * *
+| Compatibility | Since 0.32.0
+
+The schedule in crontab format to run the AWS download logs job.
+
 ### Azure Download Logs
 
 | Property      | `ovsx.logs.azure.sas-token`
@@ -442,6 +458,14 @@ Azure download logs blob service endpoint URL. This is required in order to enab
 | Compatibility | Since 0.6.0
 
 Name of the Azure download logs blob container.
+
+| Property      | `ovsx.logs.azure.cron`
+|---------------|--------------------------------
+| Type          | string
+| Default       | 0 5 * * * *
+| Compatibility | Since 0.32.0
+
+The schedule in crontab format to run the Azure download logs job.
 
 ### Upstream Registry
 
