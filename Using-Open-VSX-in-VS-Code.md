@@ -5,11 +5,15 @@ Open VSX has an adapter to the VS Code Marketplace API. In order to use this, ad
 ```
 "extensionsGallery": {
     "serviceUrl": "https://open-vsx.org/vscode/gallery",
-    "itemUrl": "https://open-vsx.org/vscode/item"
+    "itemUrl": "https://open-vsx.org/vscode/item",
+    "resourceUrlTemplate": "https://open-vsx.org/vscode/unpkg/{publisher}/{name}/{version}/{path}",
+    "extensionUrlTemplate": "https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest",
 }
 ```
 
-The `serviceUrl` is used to search extensions, and `itemUrl` redirects to extension detail pages when you click on an extension name in VS Code. VS Code may display a warning before opening a web browser to the [open-vsx.org](https://open-vsx.org) domain. In order to suppress these warnings, either edit the trusted domains with the corresponding button in the pop-up dialog, or add the following to your `product.json`:
+The `serviceUrl` is used to search extensions, and `itemUrl` redirects to extension detail pages when you click on an extension name in VS Code. The `resourceUrlTemplate` is an optional configuration that provides an URL template for fetching extension resources.
+
+VS Code may display a warning before opening a web browser to the [open-vsx.org](https://open-vsx.org) domain. In order to suppress these warnings, either edit the trusted domains with the corresponding button in the pop-up dialog, or add the following to your `product.json`:
 
 ```
 "linkProtectionTrustedDomains": [
