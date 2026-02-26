@@ -4,4 +4,5 @@ Welcome to the Eclipse Open VSX Wiki! Read the following pages to get started.
  * [Namespaces in Open VSX](https://github.com/eclipse/openvsx/wiki/Namespace-Access)
  * [Using Open VSX in VS Code](./Using-Open-VSX-in-VS-Code)
  * [Deploying Open VSX](./Deploying-Open-VSX)
+ * [Extension Scanning](./Extension-Scanning)
  * [Registry API documentation](./Registry-API)
