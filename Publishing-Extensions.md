@@ -57,6 +57,16 @@ npx ovsx publish -p <token>
 
 The `ovsx` tool uses [vsce](https://www.npmjs.com/package/vsce) internally to package extensions, which runs the `vscode:prepublish` script defined in the package.json as part of that process. If the extension uses [Yarn](https://yarnpkg.com) to run scripts, add the argument `--yarn`.
 
+#### Extension scanning
+
+If the registry has [extension scanning](./Extension-Scanning) enabled, your extension is checked automatically during publishing. Possible checks include:
+
+- **Secret detection** — Scans for leaked API keys, tokens, and passwords. If secrets are found and the check is enforced, publishing is rejected. You can suppress false positives by adding an inline marker comment (e.g., `// secret-detector:ignore`) on the flagged line.
+- **Blocklist check** — Compares file hashes against known-bad files. If a match is found, publishing is rejected.
+- **Namespace similarity** — Prevents typosquatting by detecting names too similar to existing extensions.
+
+If your extension is rejected by a scan, the error message will tell you which check failed and why. Fix the issue and try publishing again.
+
 #### See the result
 
 If the `ovsx` tool reported that publishing was successful, you should find your extension on [open-vsx.org](https://open-vsx.org). Please check all metadata for correctness.
