@@ -1016,8 +1016,67 @@ Maximum amount of VS Code adapter extensionquery results to keep in cache. Does 
 | Type          | string
 | Default       |
 | Compatibility | Since 0.28.0
+| Deprecated    | Since 0.33.0
 
 Add a prefix to a personal access token to make it identifiable for improved security tooling support.
+
+| Property      | `ovsx.access-token.prefix`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.33.0
+
+Add a prefix to a personal access token to make it identifiable for improved security tooling support.
+Replaces `ovsx.token-prefix`.
+
+| Property      | `ovsx.access-token.prefix`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.33.0
+
+Add a prefix to a personal access token to make it identifiable for improved security tooling support.
+Replaces `ovsx.token-prefix`.
+
+| Property      | `ovsx.access-token.expiration`
+|---------------|-------------------------
+| Type          | string
+| Default       | P90D, 90 days
+| Compatibility | Since 0.33.0
+
+The duration of time a newly created access token is going to be valid. A value of `0` disables expiry of access tokens.
+
+| Property      | `ovsx.access-token.notification`
+|---------------|-------------------------
+| Type          | string
+| Default       | P7D, 7 days
+| Compatibility | Since 0.33.0
+
+The duration of time before the expiration of a token to send a notification email to the user. A value of `0` disables sending a notification.
+
+| Property      | `ovsx.access-token.max-token-notifications`
+|---------------|-------------------------
+| Type          | string
+| Default       | 100
+| Compatibility | Since 0.33.0
+
+The number of token expiry notification emails to be sent out during one execution of the respective job.
+
+| Property      | `ovsx.access-token.expiration-schedule`
+|---------------|-------------------------
+| Type          | string
+| Default       | every 15 min
+| Compatibility | Since 0.33.0
+
+The cron schedule of the job to expire access tokens.
+
+| Property      | `ovsx.access-token.notification-schedule`
+|---------------|-------------------------
+| Type          | string
+| Default       | every 15 min
+| Compatibility | Since 0.33.0
+
+The cron schedule of the job to notify about expiring access tokens.
 
 ### Email
 
@@ -1046,6 +1105,22 @@ The `Subject` header for the revoked access tokens email. This email is sent to 
 | Compatibility | Since 0.30.0
 
 Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the revoked access tokens email. Templates should be put into the `mail-templates` classpath directory.
+
+| Property      | `ovsx.mail.access-token-expiry.subject`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.33.0
+
+The `Subject` header for the access token expiry notification email. This email is sent to a user when an access token is going to expire soon.
+
+| Property      | `ovsx.mail.access-token-expiry.template`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.33.0
+
+Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the access token expiry notification email. Templates should be put into the `mail-templates` classpath directory.
 
 ## Adding the Web UI
 
