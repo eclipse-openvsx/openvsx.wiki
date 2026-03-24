@@ -1029,27 +1029,18 @@ Add a prefix to a personal access token to make it identifiable for improved sec
 Add a prefix to a personal access token to make it identifiable for improved security tooling support.
 Replaces `ovsx.token-prefix`.
 
-| Property      | `ovsx.access-token.prefix`
-|---------------|-------------------------
-| Type          | string
-| Default       |
-| Compatibility | Since 0.33.0
-
-Add a prefix to a personal access token to make it identifiable for improved security tooling support.
-Replaces `ovsx.token-prefix`.
-
 | Property      | `ovsx.access-token.expiration`
 |---------------|-------------------------
-| Type          | string
-| Default       | P90D, 90 days
+| Type          | ISO 8601 duration
+| Default       | `P90D`, 90 days
 | Compatibility | Since 0.33.0
 
 The duration of time a newly created access token is going to be valid. A value of `0` disables expiry of access tokens.
 
 | Property      | `ovsx.access-token.notification`
 |---------------|-------------------------
-| Type          | string
-| Default       | P7D, 7 days
+| Type          | ISO 8601 duration
+| Default       | `P7D`, 7 days
 | Compatibility | Since 0.33.0
 
 The duration of time before the expiration of a token to send a notification email to the user. A value of `0` disables sending a notification.
@@ -1061,6 +1052,15 @@ The duration of time before the expiration of a token to send a notification ema
 | Compatibility | Since 0.33.0
 
 The number of token expiry notification emails to be sent out during one execution of the respective job.
+
+| Property      | `ovsx.access-token.send-expired-mail`
+|---------------|-------------------------
+| Type          | boolean
+| Default       | `false`
+| Compatibility | Since 0.33.0
+
+Whether an email shall be sent to the user if a token has expired.
+
 
 | Property      | `ovsx.access-token.expiration-schedule`
 |---------------|-------------------------
@@ -1121,6 +1121,22 @@ The `Subject` header for the access token expiry notification email. This email 
 | Compatibility | Since 0.33.0
 
 Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the access token expiry notification email. Templates should be put into the `mail-templates` classpath directory.
+
+| Property      | `ovsx.mail.access-token-expired.subject`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.33.0
+
+The `Subject` header for the access token expired email. This email is sent to a user when an access token has expired.
+
+| Property      | `ovsx.mail.access-token-expired.template`
+|---------------|-------------------------
+| Type          | string
+| Default       |
+| Compatibility | Since 0.33.0
+
+Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the access token expired email. Templates should be put into the `mail-templates` classpath directory.
 
 ## Adding the Web UI
 
