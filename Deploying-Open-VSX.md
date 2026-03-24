@@ -1093,7 +1093,7 @@ Email address of the mail sender set in the email `From` header.
 | Property      | `ovsx.mail.revoked-access-tokens.subject`
 |---------------|-------------------------
 | Type          | string
-| Default       |
+| Default       | `Open VSX Access Tokens Revoked`
 | Compatibility | Since 0.30.0
 
 The `Subject` header for the revoked access tokens email. This email is sent to a user when an admin has revoked the user's personal access tokens.
@@ -1101,7 +1101,7 @@ The `Subject` header for the revoked access tokens email. This email is sent to 
 | Property      | `ovsx.mail.revoked-access-tokens.template`
 |---------------|-------------------------
 | Type          | string
-| Default       |
+| Default       | `revoked-access-tokens.html`
 | Compatibility | Since 0.30.0
 
 Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the revoked access tokens email. Templates should be put into the `mail-templates` classpath directory.
@@ -1109,7 +1109,7 @@ Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the revok
 | Property      | `ovsx.mail.access-token-expiry.subject`
 |---------------|-------------------------
 | Type          | string
-| Default       |
+| Default       | `Open VSX Access Token Expiry Notification`
 | Compatibility | Since 0.33.0
 
 The `Subject` header for the access token expiry notification email. This email is sent to a user when an access token is going to expire soon.
@@ -1117,7 +1117,7 @@ The `Subject` header for the access token expiry notification email. This email 
 | Property      | `ovsx.mail.access-token-expiry.template`
 |---------------|-------------------------
 | Type          | string
-| Default       |
+| Default       | `access-token-expiry-notification.html`
 | Compatibility | Since 0.33.0
 
 Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the access token expiry notification email. Templates should be put into the `mail-templates` classpath directory.
@@ -1125,7 +1125,7 @@ Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the acces
 | Property      | `ovsx.mail.access-token-expired.subject`
 |---------------|-------------------------
 | Type          | string
-| Default       |
+| Default       | `Open VSX Access Token Expired`
 | Compatibility | Since 0.33.0
 
 The `Subject` header for the access token expired email. This email is sent to a user when an access token has expired.
@@ -1133,7 +1133,7 @@ The `Subject` header for the access token expired email. This email is sent to a
 | Property      | `ovsx.mail.access-token-expired.template`
 |---------------|-------------------------
 | Type          | string
-| Default       |
+| Default       | `access-token-expired.html`
 | Compatibility | Since 0.33.0
 
 Name of the [Thymeleaf](https://www.thymeleaf.org) template to use for the access token expired email. Templates should be put into the `mail-templates` classpath directory.
