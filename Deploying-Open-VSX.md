@@ -54,6 +54,14 @@ Whether published extensions are required to have a license. If active, unlicens
 
 The maximum content size the server accepts when publishing an extension.
 
+| Property      | `ovsx.publishing.unsupported-icon-formats`
+|---------------|-----------------------------------
+| Type          | string[]
+| Default       | `svg`
+| Compatibility | Since 0.34.1
+
+The list of extensions that are not allowed as icons.
+
 ### Web UI
 
 | Property      | `ovsx.webui.url`
