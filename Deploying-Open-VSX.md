@@ -929,6 +929,38 @@ Time to live for caching latest extension version data.
 
 Maximum amount of latest extension version data to keep in cache. Does not apply to Redis cache manager.
 
+| Property      | `ovsx.caching.latest-extension-version-vscode.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.34.2
+
+Time to live for caching latest extension version data for the vscode adapter api.
+
+| Property      | `ovsx.caching.latest-extension-version-vscode.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.34.2
+
+Maximum amount of latest extension version data for the vscode adapter api to keep in cache. Does not apply to Redis cache manager.
+
+| Property      | `ovsx.caching.latest-extension-versions-by-platform.ttl`
+|---------------|-------------------------
+| Type          | ISO 8601 duration
+| Default       | `PT1H`
+| Compatibility | Since 0.34.2
+
+Time to live for caching latest extension version data grouped by target platform.
+
+| Property      | `ovsx.caching.latest-extension-versions-by-platform.max-size`
+|---------------|-------------------------
+| Type          | long
+| Default       | `1024`
+| Compatibility | Since 0.34.2
+
+Maximum amount of latest extension version data grouped by target platform to keep in cache. Does not apply to Redis cache manager.
+
 | Property      | `ovsx.caching.sitemap.ttl`
 |---------------|-------------------------
 | Type          | ISO 8601 duration
