@@ -6,3 +6,4 @@ Welcome to the Eclipse Open VSX Wiki! Read the following pages to get started.
  * [Deploying Open VSX](./Deploying-Open-VSX)
  * [Extension Scanning](./Extension-Scanning)
  * [Registry API documentation](./Registry-API)
+ * [Registry Changes Feed](./Registry-Changes-Feed)
