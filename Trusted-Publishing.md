@@ -172,10 +172,10 @@ Trusted publishing is off by default. The relevant server properties:
 | --- | --- | --- |
 | `ovsx.trusted-publishing.enabled` | `false` | Enables the feature |
 | `ovsx.trusted-publishing.audience` | `${ovsx.webui.url}` | The `aud` claim that ID tokens must carry |
+| `ovsx.trusted-publishing.token-expiration` | `PT5M` | Lifetime of the issued publishing token. Must be positive — issued tokens always expire |
 | `ovsx.trusted-publishing.active-providers` | `github` | Comma-separated provider ids that may be used |
 | `ovsx.trusted-publishing.forbidden-jwt-headers` | `x5u,x5c,jku,jwk` | JWT headers that cause a token to be rejected |
 | `ovsx.trusted-publishing.gitlab.<id>.name` / `.url` / `.issuer` | `gitlab` &rarr; gitlab.com | Defines a GitLab instance as a provider; `issuer` defaults to `url` |
-| `ovsx.access-token.tpt-expiration` | `PT5M` | Lifetime of the issued publishing token |
 
 GitHub is a single, built-in provider. GitLab instances are configuration, so any instance — the public one, the Eclipse Foundation's, a self-hosted one — is added by declaring it and listing its id under `active-providers`:
 
