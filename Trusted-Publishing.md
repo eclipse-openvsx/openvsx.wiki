@@ -31,9 +31,11 @@ To register a trusted publisher you need:
 
 * **Ownership of the namespace.** Being a contributor is not enough — see [Namespace Access](./Namespace-Access) for how to claim ownership.
 * **A signed Publisher Agreement**, the same one that ordinary publishing requires (see [Publishing Extensions](./Publishing-Extensions)).
-* **The extension to exist already.** A trusted publisher is registered for an extension, so the first version has to be published the ordinary way, with an access token. Registrations for extensions that do not exist yet are rejected.
+* **The extension to exist, with at least one active version.** A trusted publisher is registered for an extension, so the first version has to be published the ordinary way, with an access token. Registrations for extensions that do not exist yet are rejected.
 
 Each extension can have **one** trusted publisher at a time. A workflow that publishes several extensions needs a registration per extension, all of which may point at the same workflow.
+
+> **The extension has to stay active.** The requirement is not only about registering: every token exchange looks the extension up among the *active* ones. Delete every version of an extension and its registration stops working — the exchange answers "No trusted publisher matches the presented token" even though the registration is still listed on the settings page. It starts working again as soon as a version is active again. Deleting only *some* versions changes nothing.
 
 ## Register a trusted publisher
 
@@ -156,6 +158,11 @@ Trusted publishing removes the long-lived secret, not every risk. Two things sta
 A registration cannot be edited — delete it and create a new one. Both are on the same _Trusted Publishers_ settings page. Deleting takes effect on the next exchange, which then fails and stops CI publishing until a new registration exists; a token issued moments earlier stays valid until it expires.
 
 Delete a registration when the repository moves, when the workflow file is renamed, or when the extension should no longer be published from CI.
+
+The registry deletes registrations by itself in two cases, since a registration must not outlive what it depends on:
+
+* **Its author stops being an owner of the namespace** — by being demoted to contributor, by being removed from the namespace, or by having their contributions revoked by an administrator. Only that person's registrations go; the other owners' remain. Publishing tokens already issued under a deleted registration stop working immediately.
+* **The extension is purged.** Deleting an extension's versions leaves the registration in place (inactive, as described above); purging the extension outright removes it.
 
 ## For registry operators
 
