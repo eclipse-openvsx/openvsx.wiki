@@ -183,28 +183,38 @@ RETURNING id;
 -- A long-lived token for that user. Substitute the id returned above for <user-id>,
 -- and a strong random string for the token value.
 INSERT INTO personal_access_token (
-    id, user_data, value, active, version, type,
+    id, user_data, value, active,
     created_timestamp, accessed_timestamp, description
 ) VALUES (
-    nextval('personal_access_token_seq'), <user-id>, '<a-strong-random-token>', true, 0, 'LLT',
+    nextval('personal_access_token_seq'), <user-id>, '<a-strong-random-token>', true,
     current_timestamp, current_timestamp, 'Admin API token'
 );
 ```
 
-Three things are easy to get wrong here:
+Three things are worth knowing here:
 
-- **`version` and `type` are required** — both are `NOT NULL` with no default (added in
-  [`V1_72__Trusted_Publisher.sql`](https://github.com/eclipse-openvsx/openvsx/blob/main/server/src/main/resources/db/migration/V1_72__Trusted_Publisher.sql)). Omitting them fails with
-  `null value in column "version" ... violates not-null constraint`. Use `type = 'LLT'` for a
-  normal long-lived token; `OTT` and `TPT` are for one-time and trusted-publishing tokens, which
-  the server issues itself.
-- **`version = 0` means "this value is still plaintext".** Tokens are stored hashed. Inserting the
-  raw token with `version = 0` is correct and intended: the first request that uses it hashes it in
-  place and bumps it to version `1`. Do not insert a `version = 1` row with a plaintext value — it
-  will never match. **No restart is needed** for the token to start working.
+- **Insert the token in plaintext; the registry hashes it on first use.** Stored tokens are hashed,
+  but the hash is peppered from the application's own configuration, so there is no way to compute
+  one by hand. The `version` column records which format `value` is in and defaults to `0`, meaning
+  "still plaintext": the first request that uses the token hashes it in place and bumps it to
+  version `1`, and a job at startup does the same for tokens that are never used. **No restart is
+  needed** for the token to start working. Don't insert a `version = 1` row with a plaintext value
+  — it will never match anything.
+- **The token's `type` defaults to `LLT`**, a normal long-lived token, which is what you want here.
+  `OTT` and `TPT` are the one-time and trusted-publishing types, which the server issues itself as
+  part of flows this INSERT isn't part of.
 - **Use the sequences rather than hardcoding ids.** `user_data_seq` and
   `personal_access_token_seq` are what the application allocates from, so a hardcoded id can
   collide with a row the registry creates later.
+
+On a registry whose schema is between
+[`V1_72__Trusted_Publisher.sql`](https://github.com/eclipse-openvsx/openvsx/blob/main/server/src/main/resources/db/migration/V1_72__Trusted_Publisher.sql)
+(which added `version` and `type` as `NOT NULL`) and
+[`V1_74__PersonalAccessToken_Column_Defaults.sql`](https://github.com/eclipse-openvsx/openvsx/blob/main/server/src/main/resources/db/migration/V1_74__PersonalAccessToken_Column_Defaults.sql)
+(which gave them the defaults above), the INSERT fails with
+`null value in column "version" ... violates not-null constraint`. Name the two columns explicitly
+there — add `version, type` to the column list and `0, 'LLT'` to the values — which also works
+against every newer schema.
 
 The `role` column accepts `admin` or `privileged`, and these are not interchangeable:
 
