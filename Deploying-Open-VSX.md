@@ -8,7 +8,7 @@ The database holding all metadata of published extensions is a [PostgreSQL](http
 
 [Elasticsearch](https://www.elastic.co/elasticsearch/) is used as default search engine for search queries from the web UI. As an alternative, you can choose to search via database queries, which will likely result in worse performance, or to completely disable the search functionality. In the latter case, all other Open VSX features are still available.
 
-User authentication is done with [OAuth](https://oauth.net). [GitHub](https://docs.github.com/en/free-pro-team@latest/developers/apps/building-oauth-apps) is the default OAuth provider. Other [OAuth](https://oauth.net) providers can be configured too, see the [OAuth2](https://github.com/eclipse-openvsx/openvsx/blob/main/doc/deployment.md) section for more information.
+User authentication is done with [OAuth](https://oauth.net). [GitHub](https://docs.github.com/en/free-pro-team@latest/developers/apps/building-oauth-apps) is the default OAuth provider. Other [OAuth](https://oauth.net) providers can be configured too, see the [OAuth2](https://github.com/eclipse-openvsx/openvsx/blob/main/doc/configuration.md#oauth2) section for more information.
 
 ## Configuring and Running a Deployment
 
