@@ -112,7 +112,7 @@ ovsx unpublish my-namespace.my-extension --force
 #### Using the API directly
 
 Useful when you'd rather not install Node, e.g. in a restricted environment. This is exactly what
-the CLI calls.
+the CLI calls (needs a registry running **1.2.0 or later**).
 
 Delete the whole extension — note the `allVersions` parameter, without which nothing is deleted:
 
