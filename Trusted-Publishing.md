@@ -14,6 +14,7 @@ The model follows the OpenSSF Securing Software Repositories WG guidance, [Trust
 * [What the registry matches](#what-the-registry-matches)
 * [The issued token](#the-issued-token)
 * [Security model](#security-model)
+* [Known limitations](#known-limitations)
 * [Changing or removing a registration](#changing-or-removing-a-registration)
 * [For registry operators](#for-registry-operators)
 
@@ -152,6 +153,10 @@ Trusted publishing removes the long-lived secret, not every risk. Two things sta
 
 * **The tokens are still sensitive.** Both the OIDC ID token and the token the registry issues can publish until they expire. Do not print them, and treat CI logs accordingly.
 * **A registration is trust in external state.** Whoever can change the registered workflow file, or can run it, can publish the extension. Protect the branch, review changes to the workflow, and prefer a pinned environment with required reviewers when the extension warrants it.
+
+## Known limitations
+
+* **The `publisher` field in `package.json` must match the namespace's case exactly.** Namespace lookups elsewhere in the registry are case-insensitive, but the final check that authorizes a trusted-publishing token against the extension being published compares the namespace name case-sensitively. If your namespace is `SeniorTurkmen`, publishing with `"publisher": "seniorturkmen"` (or any other casing) in `package.json` is rejected. Until this is fixed, make the `publisher` field match the namespace's registered case exactly. See [issue #2279](https://github.com/eclipse-openvsx/openvsx/issues/2279).
 
 ## Changing or removing a registration
 
