@@ -9,6 +9,7 @@ The model follows the OpenSSF Securing Software Repositories WG guidance, [Trust
 * [Why use it](#why-use-it)
 * [Before you start](#before-you-start)
 * [Register a trusted publisher](#register-a-trusted-publisher)
+* [Private repositories](#private-repositories) (1.4.0+)
 * [Publish from CI](#publish-from-ci)
 * [How the exchange works](#how-the-exchange-works)
 * [What the registry matches](#what-the-registry-matches)
@@ -62,9 +63,33 @@ Each extension can have **one** trusted publisher at a time. A workflow that pub
 | Top-level CI filename | Filename of the pipeline definition | `.gitlab-ci.yml` |
 | Environment name | Optional. When set, only jobs in that environment are trusted | `production` |
 
-On confirmation the registry resolves the names against the provider's API and stores the resulting **numeric IDs** alongside them. See [Resurrection and rename](#resurrection-and-rename) for why.
+On confirmation the registry resolves the names against the provider's API and stores the resulting **numeric IDs** alongside them. See [Resurrection and rename](#resurrection-and-rename) for why. If the registry cannot look the repository up, as is the case for a private one, the registration stays pending until its first publish; see [Private repositories](#private-repositories).
 
 A registration is **not** tied to a branch or tag: any ref that runs the registered workflow file is trusted. Pin an environment if you need publishing restricted further.
+
+## Private repositories
+
+> **Available from registry version 1.4.0.** Earlier versions reject the registration of a repository they cannot look up. The `ovsx` CLI needs a release that supports `--registrationCode`.
+
+The registry looks a repository up through the provider's public API, without credentials. A private repository cannot be found that way, so its numeric IDs are unknown at registration time. Instead of asking you to enter them, the registry registers it as **pending** and completes the registration on the first publish. You do not fill in anything extra: the dialog is the same.
+
+1. Register the trusted publisher as usual. For a repository that cannot be looked up, the dialog shows a **registration code** instead of closing.
+2. **Copy the code now.** It is shown only once, the registry keeps only a hash of it, and it cannot be retrieved later. Closing the dialog needs the _Done_ button, so a stray click does not lose it.
+3. Store it where the workflow can read it, for example as a secret of the repository, and pass it to the first publish (see [CLI options](#cli-options)):
+
+   ```yaml
+   - run: npx ovsx publish --trusted-publishing
+     env:
+       OVSX_REGISTRATION_CODE: ${{ secrets.OVSX_REGISTRATION_CODE }}
+   ```
+4. On that publish the registry verifies the ID token, checks that its repository (or project) names equal the registered ones and that the code is correct, and stores the repository IDs from the token. The registration is then complete and behaves like any other. **Later publishes do not need the code**, and it cannot be used again.
+
+Until then, the _Trusted Publishers_ page lists the registration as _Pending_ together with the time its code is valid until.
+
+* **The code is valid for 7 days.** After that the registration can no longer be completed. The registry removes expired pending registrations once a day, and registering the same extension again replaces an expired one. The page marks a registration whose code has expired.
+* **The code is single-use and secret.** Whoever holds it, and can run the registered workflow, can complete the registration. Prefer the environment variable to the command line option: command line arguments are visible to other processes on the machine and in shell history. Remove the secret once the registration is complete.
+* **A repository that does not exist is also pending.** The registry cannot tell a private repository from a mistyped name. If the first publish is rejected, check the owner, repository and workflow names you registered; they are compared exactly, including case.
+* **Complete it promptly.** While a registration is pending, only the names are known, and they are protected by the code alone. See [Resurrection and rename](#resurrection-and-rename).
 
 ## Publish from CI
 
@@ -108,8 +133,9 @@ publish:
 | `--trusted-publishing` | | Require trusted publishing; fail if no ID token can be obtained. Without it, trusted publishing is used whenever an ID token is available and no access token was given |
 | `--idToken <token>` | `OVSX_ID_TOKEN` | Pass the ID token explicitly, for CI systems that expose it as a variable |
 | `--oidcAudience <aud>` | `OVSX_OIDC_AUDIENCE` | Audience to request for the ID token; defaults to the registry URL |
+| `--registrationCode <code>` | `OVSX_REGISTRATION_CODE` | Registration code of a pending trusted publisher, for a [private repository](#private-repositories). Needed on the first publish only; requires registry 1.4.0 or later |
 
-A `--pat` (or `OVSX_PAT`) always takes precedence, so an existing workflow keeps publishing with its access token until you remove it.
+The registration code is sent only when trusted publishing is used. A `--pat` (or `OVSX_PAT`) always takes precedence, so an existing workflow keeps publishing with its access token until you remove it.
 
 ## How the exchange works
 
@@ -136,6 +162,8 @@ The registration stores immutable IDs as well as the names you typed, and matchi
 Owner, repository and project *names* are mutable: they can be renamed or deleted and re-registered by somebody else. Numeric IDs cannot. Because the registry resolves and stores the IDs when you create the registration, a repository that is deleted and re-created under the same name by another party gets a new ID and no longer matches — the registration simply stops working instead of trusting the impostor.
 
 The workflow filename has no ID and is matched by name, which is why the file itself must stay under your control.
+
+A [pending registration](#private-repositories) has no IDs yet, so until its first publish it is matched on the names and the registration code, and takes the IDs from the first token that passes both. That is why the code matters and why it should be used soon after registering.
 
 ## The issued token
 
@@ -164,9 +192,10 @@ A registration cannot be edited — delete it and create a new one. Both are on 
 
 Delete a registration when the repository moves, when the workflow file is renamed, or when the extension should no longer be published from CI.
 
-The registry deletes registrations by itself in two cases, since a registration must not outlive what it depends on:
+The registry deletes registrations by itself in three cases, since a registration must not outlive what it depends on:
 
 * **Its author stops being an owner of the namespace** — by being demoted to contributor, by being removed from the namespace, or by having their contributions revoked by an administrator. Only that person's registrations go; the other owners' remain. Publishing tokens already issued under a deleted registration stop working immediately.
+* **Its registration code expires.** A [pending registration](#private-repositories) that was not completed within 7 days is removed by a daily job, as it can no longer be completed.
 * **The extension is purged.** Deleting an extension's versions leaves the registration in place (inactive, as described above); purging the extension outright removes it.
 
 ## For registry operators
